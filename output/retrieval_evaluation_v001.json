@@ -1,0 +1,36 @@
+{
+  "evaluation_name": "PoC 3 Retrieval and Answer Refusal Evaluation",
+  "evaluation_version": "v001",
+  "inputs": {
+    "ground_truth": "input\\retrieval_ground_truth_v001.csv",
+    "retrieval_results": "output\\retrieval_results_v001.csv"
+  },
+  "counts": {
+    "total_questions": 40,
+    "answerable_questions": 35,
+    "no_answer_questions": 5,
+    "recall_at_3_hits": 34,
+    "answerability_correct": 40,
+    "predicted_no_answer": 5,
+    "true_positive_no_answer": 5
+  },
+  "metrics": {
+    "recall_at_3": 0.9714,
+    "mrr": 0.919,
+    "answerability_accuracy": 1.0,
+    "no_answer_precision": 1.0,
+    "no_answer_recall": 1.0
+  },
+  "errors": {
+    "failed_retrieval_question_ids": [
+      "Q027"
+    ],
+    "answerability_error_question_ids": []
+  },
+  "notes": [
+    "Recall@3 and MRR are calculated only for answerable questions.",
+    "Answerability prediction does not use ExpectedAnswerable.",
+    "Answer refusal is rule-based and intended for the local MVP.",
+    "A retrieval result does not always mean that a final answer is allowed."
+  ]
+}

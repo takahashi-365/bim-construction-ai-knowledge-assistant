@@ -13,13 +13,14 @@ from typing import Any
 # Input:
 #   input/poc1_knowledge_samples.csv
 #   input/poc2_knowledge_samples.csv
+#   input/poc3_knowledge_samples.csv
 #
 # Output:
 #   output/rag_documents_v001.jsonl
 #
 # Purpose:
-#   Convert PoC 1 / PoC 2 sample knowledge CSV files into
-#   RAG-style Knowledge Documents.
+#   Convert PoC 1 / PoC 2 / PoC 3 sample knowledge CSV files
+#   into RAG-style Knowledge Documents.
 # ============================================================
 
 
@@ -30,6 +31,7 @@ OUTPUT_DIR = PROJECT_ROOT / "output"
 
 POC1_INPUT = INPUT_DIR / "poc1_knowledge_samples.csv"
 POC2_INPUT = INPUT_DIR / "poc2_knowledge_samples.csv"
+POC3_INPUT = INPUT_DIR / "poc3_knowledge_samples.csv"
 
 OUTPUT_JSONL = OUTPUT_DIR / "rag_documents_v001.jsonl"
 
@@ -74,22 +76,30 @@ def split_keywords(value: str | None) -> list[str]:
     if not value:
         return []
 
-    keywords = []
+    keywords: list[str] = []
+
     for item in value.split("|"):
         item = item.strip()
+
         if item:
             keywords.append(item)
 
     return keywords
 
 
-def safe_get(row: dict[str, str], key: str, default: str = "") -> str:
+def safe_get(
+    row: dict[str, str],
+    key: str,
+    default: str = "",
+) -> str:
     """
     Safely get a CSV value as stripped text.
     """
     value = row.get(key, default)
+
     if value is None:
         return default
+
     return str(value).strip()
 
 
@@ -159,7 +169,9 @@ def build_poc2_content(row: dict[str, str]) -> str:
         parts.append(f"UseCaseId: {use_case_id}")
 
     if recommended_approach:
-        parts.append(f"Recommended Approach: {recommended_approach}")
+        parts.append(
+            f"Recommended Approach: {recommended_approach}"
+        )
 
     if description:
         parts.append(f"Use Case Description: {description}")
@@ -179,23 +191,57 @@ def build_poc2_content(row: dict[str, str]) -> str:
     return "\n".join(parts)
 
 
-def build_common_metadata(row: dict[str, str]) -> dict[str, Any]:
+def build_poc3_content(row: dict[str, str]) -> str:
     """
-    Build metadata shared by PoC 1 and PoC 2 documents.
+    Build readable content text for PoC 3 knowledge.
+
+    PoC 3 contains workflow summaries, answer policy,
+    human review policy, and limitations.
+    """
+    title = safe_get(row, "Title")
+    content = safe_get(row, "Content")
+
+    parts = [
+        f"Title: {title}",
+    ]
+
+    if content:
+        parts.append(f"Content: {content}")
+
+    return "\n".join(parts)
+
+
+def build_common_metadata(
+    row: dict[str, str],
+) -> dict[str, Any]:
+    """
+    Build metadata shared by PoC 1, PoC 2, and PoC 3 documents.
     """
     return {
-        "category": safe_get(row, "Category") or safe_get(row, "BusinessArea"),
+        "category": (
+            safe_get(row, "Category")
+            or safe_get(row, "BusinessArea")
+        ),
         "rule_id": safe_get(row, "RuleId"),
         "use_case_id": safe_get(row, "UseCaseId"),
         "severity": safe_get(row, "Severity"),
-        "recommended_approach": safe_get(row, "RecommendedApproach"),
-        "human_review_required": to_bool(safe_get(row, "HumanReviewRequired")),
-        "deep_dive_required": to_bool(safe_get(row, "DeepDiveRequired")),
+        "recommended_approach": safe_get(
+            row,
+            "RecommendedApproach",
+        ),
+        "human_review_required": to_bool(
+            safe_get(row, "HumanReviewRequired")
+        ),
+        "deep_dive_required": to_bool(
+            safe_get(row, "DeepDiveRequired")
+        ),
         "source_file": safe_get(row, "SourceFile"),
     }
 
 
-def build_poc1_document(row: dict[str, str]) -> dict[str, Any]:
+def build_poc1_document(
+    row: dict[str, str],
+) -> dict[str, Any]:
     """
     Convert one PoC 1 CSV row into a RAG-style document.
     """
@@ -209,16 +255,26 @@ def build_poc1_document(row: dict[str, str]) -> dict[str, Any]:
         "content": build_poc1_content(row),
         "metadata": {
             **build_common_metadata(row),
-            "issue_description": safe_get(row, "IssueDescription"),
+            "issue_description": safe_get(
+                row,
+                "IssueDescription",
+            ),
             "check_logic": safe_get(row, "CheckLogic"),
             "fix_guide": safe_get(row, "FixGuide"),
-            "ai_readiness_impact": safe_get(row, "AIReadinessImpact"),
+            "ai_readiness_impact": safe_get(
+                row,
+                "AIReadinessImpact",
+            ),
         },
-        "keywords": split_keywords(safe_get(row, "Keywords")),
+        "keywords": split_keywords(
+            safe_get(row, "Keywords")
+        ),
     }
 
 
-def build_poc2_document(row: dict[str, str]) -> dict[str, Any]:
+def build_poc2_document(
+    row: dict[str, str],
+) -> dict[str, Any]:
     """
     Convert one PoC 2 CSV row into a RAG-style document.
     """
@@ -233,19 +289,56 @@ def build_poc2_document(row: dict[str, str]) -> dict[str, Any]:
         "metadata": {
             **build_common_metadata(row),
             "business_area": safe_get(row, "BusinessArea"),
-            "rag_suitable": to_bool(safe_get(row, "RAGSuitable")),
-            "bi_suitable": to_bool(safe_get(row, "BISuitable")),
-            "automation_suitable": to_bool(safe_get(row, "AutomationSuitable")),
+            "rag_suitable": to_bool(
+                safe_get(row, "RAGSuitable")
+            ),
+            "bi_suitable": to_bool(
+                safe_get(row, "BISuitable")
+            ),
+            "automation_suitable": to_bool(
+                safe_get(row, "AutomationSuitable")
+            ),
             "rule_based_check_suitable": to_bool(
                 safe_get(row, "RuleBasedCheckSuitable")
             ),
-            "use_case_description": safe_get(row, "UseCaseDescription"),
+            "use_case_description": safe_get(
+                row,
+                "UseCaseDescription",
+            ),
             "input_data": safe_get(row, "InputData"),
             "process": safe_get(row, "Process"),
             "output": safe_get(row, "Output"),
-            "discussion_point": safe_get(row, "DiscussionPoint"),
+            "discussion_point": safe_get(
+                row,
+                "DiscussionPoint",
+            ),
         },
-        "keywords": split_keywords(safe_get(row, "Keywords")),
+        "keywords": split_keywords(
+            safe_get(row, "Keywords")
+        ),
+    }
+
+
+def build_poc3_document(
+    row: dict[str, str],
+) -> dict[str, Any]:
+    """
+    Convert one PoC 3 CSV row into a RAG-style document.
+    """
+    knowledge_id = safe_get(row, "KnowledgeId")
+
+    return {
+        "document_id": knowledge_id,
+        "source_poc": safe_get(row, "SourcePoC"),
+        "source_type": safe_get(row, "SourceType"),
+        "title": safe_get(row, "Title"),
+        "content": build_poc3_content(row),
+        "metadata": {
+            **build_common_metadata(row),
+        },
+        "keywords": split_keywords(
+            safe_get(row, "Keywords")
+        ),
     }
 
 
@@ -254,7 +347,7 @@ def validate_document(document: dict[str, Any]) -> None:
     Validate minimum required fields for a RAG-style document.
 
     This validation is intentionally simple for the MVP.
-    Detailed checks will be added later in pytest.
+    Detailed checks are performed separately in pytest.
     """
     required_top_level_fields = [
         "document_id",
@@ -268,31 +361,54 @@ def validate_document(document: dict[str, Any]) -> None:
 
     for field in required_top_level_fields:
         if field not in document:
-            raise ValueError(f"Missing required field '{field}' in document: {document}")
+            raise ValueError(
+                f"Missing required field '{field}' "
+                f"in document: {document}"
+            )
 
     if not document["document_id"]:
-        raise ValueError(f"document_id is empty: {document}")
+        raise ValueError(
+            f"document_id is empty: {document}"
+        )
 
     if not document["source_poc"]:
-        raise ValueError(f"source_poc is empty: {document['document_id']}")
+        raise ValueError(
+            f"source_poc is empty: "
+            f"{document['document_id']}"
+        )
 
     if not document["source_type"]:
-        raise ValueError(f"source_type is empty: {document['document_id']}")
+        raise ValueError(
+            f"source_type is empty: "
+            f"{document['document_id']}"
+        )
 
     if not document["title"]:
-        raise ValueError(f"title is empty: {document['document_id']}")
+        raise ValueError(
+            f"title is empty: {document['document_id']}"
+        )
 
     if not document["content"]:
-        raise ValueError(f"content is empty: {document['document_id']}")
+        raise ValueError(
+            f"content is empty: {document['document_id']}"
+        )
 
     if not isinstance(document["metadata"], dict):
-        raise ValueError(f"metadata must be a dict: {document['document_id']}")
+        raise ValueError(
+            f"metadata must be a dict: "
+            f"{document['document_id']}"
+        )
 
     if not isinstance(document["keywords"], list):
-        raise ValueError(f"keywords must be a list: {document['document_id']}")
+        raise ValueError(
+            f"keywords must be a list: "
+            f"{document['document_id']}"
+        )
 
 
-def validate_unique_document_ids(documents: list[dict[str, Any]]) -> None:
+def validate_unique_document_ids(
+    documents: list[dict[str, Any]],
+) -> None:
     """
     Ensure document_id values are unique.
     """
@@ -302,33 +418,53 @@ def validate_unique_document_ids(documents: list[dict[str, Any]]) -> None:
         document_id = document["document_id"]
 
         if document_id in seen:
-            raise ValueError(f"Duplicate document_id found: {document_id}")
+            raise ValueError(
+                f"Duplicate document_id found: {document_id}"
+            )
 
         seen.add(document_id)
 
 
-def write_jsonl(documents: list[dict[str, Any]], output_path: Path) -> None:
+def write_jsonl(
+    documents: list[dict[str, Any]],
+    output_path: Path,
+) -> None:
     """
     Write documents to JSONL.
 
     Each line is one JSON document.
     ensure_ascii=False keeps Japanese text readable.
     """
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
 
-    with output_path.open("w", encoding="utf-8", newline="\n") as f:
+    with output_path.open(
+        "w",
+        encoding="utf-8",
+        newline="\n",
+    ) as f:
         for document in documents:
-            f.write(json.dumps(document, ensure_ascii=False) + "\n")
+            f.write(
+                json.dumps(
+                    document,
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
 
 
 def build_rag_documents() -> list[dict[str, Any]]:
     """
-    Build all RAG-style documents from PoC 1 and PoC 2 CSV inputs.
+    Build all RAG-style documents from PoC 1, PoC 2,
+    and PoC 3 CSV inputs.
     """
     documents: list[dict[str, Any]] = []
 
     poc1_rows = read_csv_rows(POC1_INPUT)
     poc2_rows = read_csv_rows(POC2_INPUT)
+    poc3_rows = read_csv_rows(POC3_INPUT)
 
     for row in poc1_rows:
         document = build_poc1_document(row)
@@ -337,6 +473,11 @@ def build_rag_documents() -> list[dict[str, Any]]:
 
     for row in poc2_rows:
         document = build_poc2_document(row)
+        validate_document(document)
+        documents.append(document)
+
+    for row in poc3_rows:
+        document = build_poc3_document(row)
         validate_document(document)
         documents.append(document)
 
@@ -352,14 +493,28 @@ def main() -> None:
     documents = build_rag_documents()
     write_jsonl(documents, OUTPUT_JSONL)
 
-    poc1_count = sum(1 for doc in documents if doc["source_poc"] == "PoC1")
-    poc2_count = sum(1 for doc in documents if doc["source_poc"] == "PoC2")
+    poc1_count = sum(
+        1
+        for document in documents
+        if document["source_poc"] == "PoC1"
+    )
+    poc2_count = sum(
+        1
+        for document in documents
+        if document["source_poc"] == "PoC2"
+    )
+    poc3_count = sum(
+        1
+        for document in documents
+        if document["source_poc"] == "PoC3"
+    )
 
     print("RAG-style documents generated successfully.")
     print(f"Output: {OUTPUT_JSONL}")
     print(f"Total documents: {len(documents)}")
     print(f"PoC1 documents: {poc1_count}")
     print(f"PoC2 documents: {poc2_count}")
+    print(f"PoC3 documents: {poc3_count}")
 
 
 if __name__ == "__main__":

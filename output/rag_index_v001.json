@@ -2,8 +2,8 @@
   "index_version": "v001",
   "index_type": "simple_keyword_index",
   "description": "Local MVP keyword index for PoC 3. This is not an embedding index or vector database.",
-  "document_count": 38,
-  "token_count": 565,
+  "document_count": 42,
+  "token_count": 635,
   "documents": [
     {
       "document_id": "P1-RULE-D001",
@@ -2676,6 +2676,247 @@
         "csv"
       ],
       "search_text": "poc 2 use case mapping workflow summary title: poc 2 use case mapping workflow summary business area: ai dx planning recommended approach: workflow summary use case description: poc 2は、bim・建設業務ユースケースをai/dx活用パターンに分類し、協議用レポートを生成するpocである。 input data: usecase一覧|分類ルール|recommendedapproach process: 業務ユースケースをrag、bi、自動化、ルールベースチェック、人間レビュー、深掘り対象に分類する。 output: usecase mapping結果|dx候補|協議用レポート discussion point: poc 2の成果物はpoc 3で検索対象ナレッジとして再利用する。 poc2 workflowsummary poc2 use case mapping recommendedapproach rag bi automation human review deep dive ai dx planning workflow summary true false poc2_knowledge_samples.csv ai dx planning true true true true poc 2は、bim・建設業務ユースケースをai/dx活用パターンに分類し、協議用レポートを生成するpocである。 usecase一覧|分類ルール|recommendedapproach 業務ユースケースをrag、bi、自動化、ルールベースチェック、人間レビュー、深掘り対象に分類する。 usecase mapping結果|dx候補|協議用レポート poc 2の成果物はpoc 3で検索対象ナレッジとして再利用する。"
+    },
+    {
+      "document_id": "P3-SUM-W001",
+      "source_poc": "PoC3",
+      "source_type": "WorkflowSummary",
+      "title": "PoC 1 to PoC 3 Workflow Summary",
+      "rule_id": "",
+      "use_case_id": "",
+      "category": "",
+      "recommended_approach": "",
+      "human_review_required": false,
+      "deep_dive_required": false,
+      "source_file": "bim_to_ai_workflow_blueprint.md",
+      "keywords": [
+        "PoC 1",
+        "PoC 2",
+        "PoC 3",
+        "workflow",
+        "全体",
+        "関係",
+        "つながり",
+        "ナレッジ検索",
+        "根拠付き回答",
+        "RAG-style",
+        "Knowledge Assistant"
+      ],
+      "tokens": [
+        "poc",
+        "to",
+        "workflow",
+        "summary",
+        "title",
+        "content",
+        "1はbimデータ品質とai",
+        "readinessを評価し",
+        "2はbim・建設業務のai",
+        "dx活用方針を分類する",
+        "3はpoc",
+        "1・poc",
+        "2の成果物を検索対象ナレッジとして整理し",
+        "質問に対して参照元付きの回答案を生成するローカルrag",
+        "style",
+        "knowledge",
+        "assistantである",
+        "poc3",
+        "workflowsummary",
+        "全体",
+        "関係",
+        "つながり",
+        "ナレッジ検索",
+        "根拠付き回答",
+        "rag",
+        "assistant",
+        "false",
+        "bim_to_ai_workflow_blueprint",
+        "md"
+      ],
+      "search_text": "poc 1 to poc 3 workflow summary title: poc 1 to poc 3 workflow summary content: poc 1はbimデータ品質とai readinessを評価し、poc 2はbim・建設業務のai/dx活用方針を分類する。poc 3はpoc 1・poc 2の成果物を検索対象ナレッジとして整理し、質問に対して参照元付きの回答案を生成するローカルrag-style knowledge assistantである。 poc3 workflowsummary poc 1 poc 2 poc 3 workflow 全体 関係 つながり ナレッジ検索 根拠付き回答 rag-style knowledge assistant false false bim_to_ai_workflow_blueprint.md"
+    },
+    {
+      "document_id": "P3-POL-A001",
+      "source_poc": "PoC3",
+      "source_type": "AnswerPolicy",
+      "title": "PoC 3 Answer Policy",
+      "rule_id": "",
+      "use_case_id": "",
+      "category": "",
+      "recommended_approach": "",
+      "human_review_required": true,
+      "deep_dive_required": false,
+      "source_file": "answer_policy.md",
+      "keywords": [
+        "answer policy",
+        "回答方針",
+        "参照元",
+        "根拠",
+        "検索結果不足",
+        "回答不能",
+        "回答拒否",
+        "no answer",
+        "Human Review",
+        "最終判断"
+      ],
+      "tokens": [
+        "poc",
+        "answer",
+        "policy",
+        "title",
+        "content",
+        "3の回答は検索結果に基づき",
+        "参照元を明示する",
+        "検索結果に十分な根拠がない場合は",
+        "無理に断定せず",
+        "参照可能な根拠を取得できないため回答できないことを示す",
+        "回答は協議用の参考情報であり",
+        "aiは最終判断を行わない",
+        "poc3",
+        "answerpolicy",
+        "回答方針",
+        "参照元",
+        "根拠",
+        "検索結果不足",
+        "回答不能",
+        "回答拒否",
+        "no",
+        "human",
+        "review",
+        "最終判断",
+        "true",
+        "false",
+        "answer_policy",
+        "md"
+      ],
+      "search_text": "poc 3 answer policy title: poc 3 answer policy content: poc 3の回答は検索結果に基づき、参照元を明示する。検索結果に十分な根拠がない場合は、無理に断定せず、参照可能な根拠を取得できないため回答できないことを示す。回答は協議用の参考情報であり、aiは最終判断を行わない。 poc3 answerpolicy answer policy 回答方針 参照元 根拠 検索結果不足 回答不能 回答拒否 no answer human review 最終判断 true false answer_policy.md"
+    },
+    {
+      "document_id": "P3-POL-H001",
+      "source_poc": "PoC3",
+      "source_type": "HumanReviewPolicy",
+      "title": "PoC 3 Human Review Policy",
+      "rule_id": "",
+      "use_case_id": "",
+      "category": "",
+      "recommended_approach": "",
+      "human_review_required": true,
+      "deep_dive_required": false,
+      "source_file": "human_review_policy.md",
+      "keywords": [
+        "HumanReviewRequired",
+        "False",
+        "人間確認",
+        "人間レビュー",
+        "設計判断",
+        "施工判断",
+        "法規判断",
+        "安全判断",
+        "契約判断",
+        "最終判断"
+      ],
+      "tokens": [
+        "poc",
+        "human",
+        "review",
+        "policy",
+        "title",
+        "content",
+        "humanreviewrequired",
+        "falseは人間確認が一切不要という意味ではない",
+        "設計",
+        "施工",
+        "法規",
+        "安全",
+        "契約",
+        "コスト",
+        "工程",
+        "品質保証",
+        "bimモデルの正式修正などの最終判断は人間が行う",
+        "3は関連情報の検索と協議材料の整理を支援する",
+        "poc3",
+        "humanreviewpolicy",
+        "false",
+        "人間確認",
+        "人間レビュー",
+        "設計判断",
+        "施工判断",
+        "法規判断",
+        "安全判断",
+        "契約判断",
+        "最終判断",
+        "true",
+        "human_review_policy",
+        "md"
+      ],
+      "search_text": "poc 3 human review policy title: poc 3 human review policy content: humanreviewrequired=falseは人間確認が一切不要という意味ではない。設計、施工、法規、安全、契約、コスト、工程、品質保証、bimモデルの正式修正などの最終判断は人間が行う。poc 3は関連情報の検索と協議材料の整理を支援する。 poc3 humanreviewpolicy humanreviewrequired false 人間確認 人間レビュー 設計判断 施工判断 法規判断 安全判断 契約判断 最終判断 true false human_review_policy.md"
+    },
+    {
+      "document_id": "P3-LIM-L001",
+      "source_poc": "PoC3",
+      "source_type": "Limitations",
+      "title": "PoC 3 Limitations",
+      "rule_id": "",
+      "use_case_id": "",
+      "category": "",
+      "recommended_approach": "",
+      "human_review_required": true,
+      "deep_dive_required": false,
+      "source_file": "limitations.md",
+      "keywords": [
+        "limitations",
+        "制約",
+        "本格RAG",
+        "RAG-style",
+        "Azure AI Search",
+        "OpenAI API",
+        "Embedding",
+        "ベクトルDB",
+        "Revit",
+        "自動修正",
+        "GitHub",
+        "公開",
+        "顧客データ",
+        "機密情報"
+      ],
+      "tokens": [
+        "poc",
+        "limitations",
+        "title",
+        "content",
+        "3は本格ragではなく",
+        "簡易キーワード検索とテンプレート回答生成によるローカルrag",
+        "style",
+        "mvpである",
+        "azure",
+        "ai",
+        "search",
+        "openai",
+        "api",
+        "embedding",
+        "ベクトルdbは使用しない",
+        "revitモデルの自動修正は行わない",
+        "github公開時は実案件データ",
+        "顧客データ",
+        "社内サービス詳細",
+        "個人情報",
+        "apiキー",
+        "機密情報を含めない",
+        "poc3",
+        "制約",
+        "本格rag",
+        "rag",
+        "ベクトルdb",
+        "revit",
+        "自動修正",
+        "github",
+        "公開",
+        "機密情報",
+        "true",
+        "false",
+        "md"
+      ],
+      "search_text": "poc 3 limitations title: poc 3 limitations content: poc 3は本格ragではなく、簡易キーワード検索とテンプレート回答生成によるローカルrag-style mvpである。azure ai search、openai api、embedding、ベクトルdbは使用しない。revitモデルの自動修正は行わない。github公開時は実案件データ、顧客データ、社内サービス詳細、個人情報、apiキー、機密情報を含めない。 poc3 limitations limitations 制約 本格rag rag-style azure ai search openai api embedding ベクトルdb revit 自動修正 github 公開 顧客データ 機密情報 true false limitations.md"
     }
   ],
   "inverted_index": {
@@ -2768,7 +3009,11 @@
       "P2-RULE-CR004",
       "P2-RULE-CR005",
       "P2-POL-H001",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-SUM-W001",
+      "P3-POL-A001",
+      "P3-POL-H001",
+      "P3-LIM-L001"
     ],
     "category": [
       "P1-RULE-D001",
@@ -2968,7 +3213,8 @@
       "P2-RULE-CR004",
       "P2-RULE-CR005",
       "P2-POL-H001",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-LIM-L001"
     ],
     "readiness": [
       "P1-RULE-D001",
@@ -3091,7 +3337,9 @@
       "P2-RULE-CR003",
       "P2-RULE-CR004",
       "P2-POL-H001",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-POL-A001",
+      "P3-POL-H001"
     ],
     "review": [
       "P1-RULE-D001",
@@ -3109,7 +3357,9 @@
       "P2-RULE-CR003",
       "P2-RULE-CR004",
       "P2-POL-H001",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-POL-A001",
+      "P3-POL-H001"
     ],
     "high": [
       "P1-RULE-D001",
@@ -3159,7 +3409,10 @@
       "P2-RULE-CR004",
       "P2-RULE-CR005",
       "P2-POL-H001",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-POL-A001",
+      "P3-POL-H001",
+      "P3-LIM-L001"
     ],
     "false": [
       "P1-RULE-D001",
@@ -3197,7 +3450,11 @@
       "P2-RULE-CR004",
       "P2-RULE-CR005",
       "P2-POL-H001",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-SUM-W001",
+      "P3-POL-A001",
+      "P3-POL-H001",
+      "P3-LIM-L001"
     ],
     "poc1_knowledge_samples": [
       "P1-RULE-D001",
@@ -3351,7 +3608,8 @@
       "P1-RULE-D003"
     ],
     "to": [
-      "P1-RULE-D003"
+      "P1-RULE-D003",
+      "P3-SUM-W001"
     ],
     "部屋情報を確認し": [
       "P1-RULE-D003",
@@ -3459,7 +3717,9 @@
       "P2-USECASE-UC008",
       "P2-USECASE-UC015",
       "P2-RULE-CR001",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-SUM-W001",
+      "P3-LIM-L001"
     ],
     "style検索でも対象空間を特定しにくくなる": [
       "P1-RULE-R101"
@@ -3681,7 +3941,9 @@
       "P1-FIX-F001",
       "P1-META-M001",
       "P1-RAG-R001",
-      "P1-RES-Q002"
+      "P1-RES-Q002",
+      "P3-SUM-W001",
+      "P3-LIM-L001"
     ],
     "documentで対象要素を説明しやすくなる": [
       "P1-FIX-F001"
@@ -3876,7 +4138,11 @@
     "poc": [
       "P1-META-M001",
       "P1-RAG-R001",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-SUM-W001",
+      "P3-POL-A001",
+      "P3-POL-H001",
+      "P3-LIM-L001"
     ],
     "1やpoc": [
       "P1-META-M001"
@@ -3897,18 +4163,22 @@
       "P1-META-M001"
     ],
     "revit": [
-      "P1-META-M001"
+      "P1-META-M001",
+      "P3-LIM-L001"
     ],
     "design": [
       "P1-RAG-R001"
     ],
     "policy": [
       "P1-RAG-R001",
-      "P2-POL-H001"
+      "P2-POL-H001",
+      "P3-POL-A001",
+      "P3-POL-H001"
     ],
     "knowledge": [
       "P1-RAG-R001",
-      "P2-USECASE-UC004"
+      "P2-USECASE-UC004",
+      "P3-SUM-W001"
     ],
     "1で整理したrule": [
       "P1-RAG-R001"
@@ -3953,7 +4223,8 @@
       "P2-USECASE-UC003",
       "P2-USECASE-UC010",
       "P2-USECASE-UC015",
-      "P2-POL-H001"
+      "P2-POL-H001",
+      "P3-POL-H001"
     ],
     "required": [
       "P1-POL-H001",
@@ -3974,25 +4245,29 @@
       "P1-POL-H001",
       "P2-USECASE-UC010",
       "P2-USECASE-UC012",
-      "P2-RULE-CR004"
+      "P2-RULE-CR004",
+      "P3-POL-H001"
     ],
     "施工判断": [
       "P1-POL-H001",
       "P2-USECASE-UC010",
       "P2-USECASE-UC012",
-      "P2-RULE-CR004"
+      "P2-RULE-CR004",
+      "P3-POL-H001"
     ],
     "法規判断": [
       "P1-POL-H001",
       "P2-USECASE-UC010",
       "P2-USECASE-UC012",
-      "P2-RULE-CR004"
+      "P2-RULE-CR004",
+      "P3-POL-H001"
     ],
     "安全判断": [
       "P1-POL-H001",
       "P2-USECASE-UC010",
       "P2-USECASE-UC012",
-      "P2-RULE-CR004"
+      "P2-RULE-CR004",
+      "P3-POL-H001"
     ],
     "契約判断を含む場合はhumanreviewrequired": [
       "P1-POL-H001"
@@ -4015,14 +4290,16 @@
     ],
     "humanreviewpolicy": [
       "P1-POL-H001",
-      "P2-POL-H001"
+      "P2-POL-H001",
+      "P3-POL-H001"
     ],
     "人間レビュー": [
       "P1-POL-H001",
       "P2-USECASE-UC007",
       "P2-USECASE-UC012",
       "P2-POL-H001",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-POL-H001"
     ],
     "final": [
       "P1-POL-H001"
@@ -4031,7 +4308,9 @@
       "P1-POL-H001"
     ],
     "最終判断": [
-      "P1-POL-H001"
+      "P1-POL-H001",
+      "P3-POL-A001",
+      "P3-POL-H001"
     ],
     "品質判断": [
       "P1-POL-H001"
@@ -4529,7 +4808,8 @@
     ],
     "ナレッジ検索": [
       "P2-USECASE-UC001",
-      "P2-USECASE-UC008"
+      "P2-USECASE-UC008",
+      "P3-SUM-W001"
     ],
     "poc2_knowledge_samples": [
       "P2-USECASE-UC001",
@@ -4627,7 +4907,8 @@
       "P2-USECASE-UC003"
     ],
     "search": [
-      "P2-USECASE-UC004"
+      "P2-USECASE-UC004",
+      "P3-LIM-L001"
     ],
     "004": [
       "P2-USECASE-UC004"
@@ -4654,7 +4935,8 @@
       "P2-USECASE-UC004"
     ],
     "参照元": [
-      "P2-USECASE-UC004"
+      "P2-USECASE-UC004",
+      "P3-POL-A001"
     ],
     "情報検索用途としてrag": [
       "P2-USECASE-UC004"
@@ -5026,7 +5308,8 @@
     ],
     "workflow": [
       "P2-USECASE-UC010",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-SUM-W001"
     ],
     "011": [
       "P2-USECASE-UC011"
@@ -5115,7 +5398,8 @@
     ],
     "契約判断": [
       "P2-USECASE-UC012",
-      "P2-RULE-CR004"
+      "P2-RULE-CR004",
+      "P3-POL-H001"
     ],
     "013": [
       "P2-USECASE-UC013"
@@ -5285,7 +5569,8 @@
     ],
     "summary": [
       "P2-USECASE-UC015",
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-SUM-W001"
     ],
     "ナレッジを参照して回答する業務はrag": [
       "P2-RULE-CR001"
@@ -5485,7 +5770,227 @@
       "P2-SUM-W001"
     ],
     "workflowsummary": [
-      "P2-SUM-W001"
+      "P2-SUM-W001",
+      "P3-SUM-W001"
+    ],
+    "content": [
+      "P3-SUM-W001",
+      "P3-POL-A001",
+      "P3-POL-H001",
+      "P3-LIM-L001"
+    ],
+    "1はbimデータ品質とai": [
+      "P3-SUM-W001"
+    ],
+    "readinessを評価し": [
+      "P3-SUM-W001"
+    ],
+    "2はbim・建設業務のai": [
+      "P3-SUM-W001"
+    ],
+    "dx活用方針を分類する": [
+      "P3-SUM-W001"
+    ],
+    "3はpoc": [
+      "P3-SUM-W001"
+    ],
+    "1・poc": [
+      "P3-SUM-W001"
+    ],
+    "2の成果物を検索対象ナレッジとして整理し": [
+      "P3-SUM-W001"
+    ],
+    "質問に対して参照元付きの回答案を生成するローカルrag": [
+      "P3-SUM-W001"
+    ],
+    "assistantである": [
+      "P3-SUM-W001"
+    ],
+    "poc3": [
+      "P3-SUM-W001",
+      "P3-POL-A001",
+      "P3-POL-H001",
+      "P3-LIM-L001"
+    ],
+    "全体": [
+      "P3-SUM-W001"
+    ],
+    "関係": [
+      "P3-SUM-W001"
+    ],
+    "つながり": [
+      "P3-SUM-W001"
+    ],
+    "根拠付き回答": [
+      "P3-SUM-W001"
+    ],
+    "assistant": [
+      "P3-SUM-W001"
+    ],
+    "bim_to_ai_workflow_blueprint": [
+      "P3-SUM-W001"
+    ],
+    "md": [
+      "P3-SUM-W001",
+      "P3-POL-A001",
+      "P3-POL-H001",
+      "P3-LIM-L001"
+    ],
+    "answer": [
+      "P3-POL-A001"
+    ],
+    "3の回答は検索結果に基づき": [
+      "P3-POL-A001"
+    ],
+    "参照元を明示する": [
+      "P3-POL-A001"
+    ],
+    "検索結果に十分な根拠がない場合は": [
+      "P3-POL-A001"
+    ],
+    "無理に断定せず": [
+      "P3-POL-A001"
+    ],
+    "参照可能な根拠を取得できないため回答できないことを示す": [
+      "P3-POL-A001"
+    ],
+    "回答は協議用の参考情報であり": [
+      "P3-POL-A001"
+    ],
+    "aiは最終判断を行わない": [
+      "P3-POL-A001"
+    ],
+    "answerpolicy": [
+      "P3-POL-A001"
+    ],
+    "回答方針": [
+      "P3-POL-A001"
+    ],
+    "根拠": [
+      "P3-POL-A001"
+    ],
+    "検索結果不足": [
+      "P3-POL-A001"
+    ],
+    "回答不能": [
+      "P3-POL-A001"
+    ],
+    "回答拒否": [
+      "P3-POL-A001"
+    ],
+    "no": [
+      "P3-POL-A001"
+    ],
+    "answer_policy": [
+      "P3-POL-A001"
+    ],
+    "falseは人間確認が一切不要という意味ではない": [
+      "P3-POL-H001"
+    ],
+    "設計": [
+      "P3-POL-H001"
+    ],
+    "施工": [
+      "P3-POL-H001"
+    ],
+    "法規": [
+      "P3-POL-H001"
+    ],
+    "安全": [
+      "P3-POL-H001"
+    ],
+    "契約": [
+      "P3-POL-H001"
+    ],
+    "コスト": [
+      "P3-POL-H001"
+    ],
+    "工程": [
+      "P3-POL-H001"
+    ],
+    "品質保証": [
+      "P3-POL-H001"
+    ],
+    "bimモデルの正式修正などの最終判断は人間が行う": [
+      "P3-POL-H001"
+    ],
+    "3は関連情報の検索と協議材料の整理を支援する": [
+      "P3-POL-H001"
+    ],
+    "人間確認": [
+      "P3-POL-H001"
+    ],
+    "human_review_policy": [
+      "P3-POL-H001"
+    ],
+    "limitations": [
+      "P3-LIM-L001"
+    ],
+    "3は本格ragではなく": [
+      "P3-LIM-L001"
+    ],
+    "簡易キーワード検索とテンプレート回答生成によるローカルrag": [
+      "P3-LIM-L001"
+    ],
+    "mvpである": [
+      "P3-LIM-L001"
+    ],
+    "azure": [
+      "P3-LIM-L001"
+    ],
+    "openai": [
+      "P3-LIM-L001"
+    ],
+    "api": [
+      "P3-LIM-L001"
+    ],
+    "embedding": [
+      "P3-LIM-L001"
+    ],
+    "ベクトルdbは使用しない": [
+      "P3-LIM-L001"
+    ],
+    "revitモデルの自動修正は行わない": [
+      "P3-LIM-L001"
+    ],
+    "github公開時は実案件データ": [
+      "P3-LIM-L001"
+    ],
+    "顧客データ": [
+      "P3-LIM-L001"
+    ],
+    "社内サービス詳細": [
+      "P3-LIM-L001"
+    ],
+    "個人情報": [
+      "P3-LIM-L001"
+    ],
+    "apiキー": [
+      "P3-LIM-L001"
+    ],
+    "機密情報を含めない": [
+      "P3-LIM-L001"
+    ],
+    "制約": [
+      "P3-LIM-L001"
+    ],
+    "本格rag": [
+      "P3-LIM-L001"
+    ],
+    "ベクトルdb": [
+      "P3-LIM-L001"
+    ],
+    "自動修正": [
+      "P3-LIM-L001"
+    ],
+    "github": [
+      "P3-LIM-L001"
+    ],
+    "公開": [
+      "P3-LIM-L001"
+    ],
+    "機密情報": [
+      "P3-LIM-L001"
     ]
   }
 }
