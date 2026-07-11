@@ -1,4 +1,4 @@
-# BIM / Construction AI Knowledge Assistant PoC
+# PoC 3: BIM / Construction AI Knowledge Assistant
 
 ## 概要
 
