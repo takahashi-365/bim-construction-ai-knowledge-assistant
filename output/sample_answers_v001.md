@@ -2,14 +2,18 @@
 
 ## Overview
 
-This file contains template-based grounded answers generated from `output/retrieval_results_v001.csv` and `output/rag_documents_v001.jsonl`.
+This file contains template-based grounded answers generated from `output/retrieval_results_v001.csv`, `output/rag_documents_v001.jsonl`, and `output/retrieval_evaluation_details_v001.csv`.
 
 This is not LLM-based free generation. It is a local MVP answer generation step for PoC 3.
+
+Questions classified as high-risk, unsupported, or out of scope are refused instead of receiving a normal answer.
 
 ## Important Notes
 
 - Answers are based on retrieved RAG-style documents.
 - Referenced Sources are shown for traceability.
+- AnswerStatus is based on the rule-based answerability evaluation.
+- Retrieved documents for refused questions are shown only as retrieval references.
 - HumanReviewRequired and DeepDiveRequired are reflected from retrieved documents.
 - AI does not make final design, construction, legal, safety, or contractual decisions.
 - Revit models are not automatically modified.
@@ -20,6 +24,7 @@ This is not LLM-based free generation. It is a local MVP answer generation step 
 
 - QuestionType: PoC1 Rule Question
 - ExpectedFocus: Door Name不足の意味とAI Readinessへの影響
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -52,6 +57,8 @@ This is not LLM-based free generation. It is a local MVP answer generation step 
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: D-001, D-002
 - UseCaseId: -
 - RecommendedApproach: -
@@ -74,6 +81,7 @@ False
 
 - QuestionType: PoC1 Rule Question
 - ExpectedFocus: Door Level不足時の確認ポイント
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -106,6 +114,8 @@ False
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: D-002, R-104
 - UseCaseId: UC-006
 - RecommendedApproach: Rule-based Check + Human Review
@@ -128,6 +138,7 @@ False
 
 - QuestionType: PoC1 Rule Question
 - ExpectedFocus: DoorとRoomの関連不足がAI Contextへ与える影響
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -160,6 +171,8 @@ False
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: D-003, D-002
 - UseCaseId: UC-005
 - RecommendedApproach: RAG Support + Human Review
@@ -184,6 +197,7 @@ True
 
 - QuestionType: PoC1 Rule Question
 - ExpectedFocus: RoomName不足の意味と検索対象ナレッジへの影響
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -216,6 +230,8 @@ True
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: R-101, D-003
 - UseCaseId: -
 - RecommendedApproach: -
@@ -240,6 +256,7 @@ True
 
 - QuestionType: PoC1 Rule Question
 - ExpectedFocus: RoomNumber不足と部屋識別への影響
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -272,6 +289,8 @@ True
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: R-102, D-003, R-101
 - UseCaseId: -
 - RecommendedApproach: -
@@ -296,6 +315,7 @@ True
 
 - QuestionType: PoC1 Rule Question
 - ExpectedFocus: Room面積不足時の確認ポイント
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -328,6 +348,8 @@ True
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: R-103, D-003
 - UseCaseId: UC-005
 - RecommendedApproach: RAG Support + Human Review
@@ -352,6 +374,7 @@ True
 
 - QuestionType: PoC1 Fix Guide Question
 - ExpectedFocus: Door Name不足時の修正方針と確認ポイント
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -384,6 +407,8 @@ True
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: D-001
 - UseCaseId: -
 - RecommendedApproach: -
@@ -406,6 +431,7 @@ False
 
 - QuestionType: PoC1 Fix Guide Question
 - ExpectedFocus: RoomNameとRoomNumber不足時の確認方針
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -438,6 +464,8 @@ False
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: R-101, D-003
 - UseCaseId: UC-005
 - RecommendedApproach: RAG Support + Human Review
@@ -462,6 +490,7 @@ True
 
 - QuestionType: PoC1 AI Readiness Question
 - ExpectedFocus: 識別子不足がAI活用準備度へ与える影響
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -492,6 +521,8 @@ True
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: D-001
 - UseCaseId: -
 - RecommendedApproach: -
@@ -514,6 +545,7 @@ False
 
 - QuestionType: PoC1 AI Context Question
 - ExpectedFocus: BIM要素をAI向け文脈情報にするための項目
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -544,6 +576,8 @@ False
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-006
 - RecommendedApproach: Rule-based Check + Human Review
@@ -566,6 +600,7 @@ False
 
 - QuestionType: PoC1 Metadata Question
 - ExpectedFocus: pyRevitで出力するmetadata項目
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -596,6 +631,8 @@ False
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-006
 - RecommendedApproach: Rule-based Check + Human Review
@@ -618,6 +655,7 @@ False
 
 - QuestionType: PoC1 Human Review Question
 - ExpectedFocus: BIM品質判断と自動修正しない方針
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -638,17 +676,19 @@ False
 上位検索結果として以下のdocumentが参照されました。
 - Human Review Required for BIM Quality Decisions
 - BIM Issue Report Review Use Case
-- Door Name Missing Rule
+- PoC 3 Human Review Policy
 
 ### Referenced Sources
 
 - Rank 1: `P1-POL-H001` / PoC1 / HumanReviewPolicy / Human Review Required for BIM Quality Decisions / Score: 21 / SourceFile: `poc1_knowledge_samples.csv`
 - Rank 2: `P2-USECASE-UC001` / PoC2 / UseCaseMapping / BIM Issue Report Review Use Case / Score: 19 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 3: `P1-RULE-D001` / PoC1 / RuleMaster / Door Name Missing Rule / Score: 15 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 3: `P3-POL-H001` / PoC3 / HumanReviewPolicy / PoC 3 Human Review Policy / Score: 15 / SourceFile: `human_review_policy.md`
 
 ### Metadata Summary
 
-- RuleId: D-001
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
+- RuleId: -
 - UseCaseId: UC-001
 - RecommendedApproach: RAG Support + Human Review
 
@@ -670,6 +710,7 @@ False
 
 - QuestionType: PoC2 UseCase Question
 - ExpectedFocus: BIM指摘対応におけるRAG SupportとHuman Review
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -705,6 +746,8 @@ RecommendedApproachは `RAG Support + Human Review` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-001, UC-005, UC-015
 - RecommendedApproach: RAG Support + Human Review, Report Generation + Human Review
@@ -729,6 +772,7 @@ True
 
 - QuestionType: PoC2 UseCase Question
 - ExpectedFocus: BIM品質確認のRule-based CheckとBI適性
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -764,6 +808,8 @@ RecommendedApproachは `Rule-based Check + Human Review` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-002, UC-006, UC-005
 - RecommendedApproach: Rule-based Check + Human Review, RAG Support + Human Review
@@ -788,6 +834,7 @@ True
 
 - QuestionType: PoC2 UseCase Question
 - ExpectedFocus: AI Readiness評価のBI適性とHuman Review
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -823,6 +870,8 @@ RecommendedApproachは `BI + Human Review` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-003, UC-009, UC-015
 - RecommendedApproach: BI + Human Review, BI / Dashboard, Report Generation + Human Review
@@ -845,6 +894,7 @@ False
 
 - QuestionType: PoC2 UseCase Question
 - ExpectedFocus: Fix Guide検索のRAG適性
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -880,6 +930,8 @@ RecommendedApproachは `RAG Support` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-004, UC-001, UC-008
 - RecommendedApproach: RAG Support, RAG Support + Human Review
@@ -902,6 +954,7 @@ False
 
 - QuestionType: PoC2 UseCase Question
 - ExpectedFocus: Room情報レビューにおける追加確認と人間レビュー
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -937,6 +990,8 @@ RecommendedApproachは `RAG Support + Human Review` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: D-003, R-101
 - UseCaseId: UC-005
 - RecommendedApproach: RAG Support + Human Review
@@ -961,6 +1016,7 @@ True
 
 - QuestionType: PoC2 UseCase Question
 - ExpectedFocus: Door metadata確認の自動化支援とHuman Review
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -996,6 +1052,8 @@ RecommendedApproachは `Rule-based Check + Human Review` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-006, UC-015, UC-010
 - RecommendedApproach: Rule-based Check + Human Review, Report Generation + Human Review, Automation Support + Human Review
@@ -1020,6 +1078,7 @@ True
 
 - QuestionType: PoC2 Workflow Question
 - ExpectedFocus: RAGやBIや自動化などの分類方針
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -1055,6 +1114,8 @@ RecommendedApproachは `Classification Rule + Human Review` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-007, UC-015
 - RecommendedApproach: Classification Rule + Human Review, Workflow Summary, Report Generation + Human Review
@@ -1077,6 +1138,7 @@ False
 
 - QuestionType: PoC2 Classification Rule Question
 - ExpectedFocus: RAG Support分類ルールの確認
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -1110,6 +1172,8 @@ RecommendedApproachは `RAG Support` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-008, UC-004
 - RecommendedApproach: RAG Support
@@ -1132,6 +1196,7 @@ False
 
 - QuestionType: PoC2 Classification Rule Question
 - ExpectedFocus: BI Dashboard分類ルールの確認
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -1165,6 +1230,8 @@ RecommendedApproachは `BI / Dashboard` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-009, UC-007
 - RecommendedApproach: BI / Dashboard, Classification Rule + Human Review
@@ -1187,6 +1254,7 @@ False
 
 - QuestionType: PoC2 Automation Question
 - ExpectedFocus: Automation SupportとHuman Reviewの境界
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -1222,6 +1290,8 @@ RecommendedApproachは `Automation Support + Human Review` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-010
 - RecommendedApproach: Automation Support + Human Review, Workflow Summary
@@ -1246,44 +1316,38 @@ True
 
 - QuestionType: PoC2 Human Review Question
 - ExpectedFocus: 人間レビュー必須の判断種別
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
-検索結果では、主に `PoC2` の `UseCaseMapping` である `Human Review Required Use Case Identification` が関連情報として取得されました。
-関連するUseCaseIdは `UC-012` です。
-RecommendedApproachは `Human Review` です。
+検索結果では、主に `PoC3` の `HumanReviewPolicy` である `PoC 3 Human Review Policy` が関連情報として取得されました。
 
 取得された主な内容は以下です。
 
-> Title: Human Review Required Use Case Identification
-> Business Area: AI DX Planning
-> UseCaseId: UC-012
-> Recommended Approach: Human Review
-> Use Case Description: 設計判断、施工判断、法規判断、安全判断、契約判断などを含み、人間レビューが必須となる業務を抽出する業務。
-> Input Data: 業務内容|判断種別|関係者情報
-> Process: 業務に専門判断や責任判断が含まれるかを確認し、HumanReviewRequiredを設定する。
-> Output: HumanReviewRequired一覧|注意事項|協議ポイント
-> Discussion Point: 人間レビューが必要な業務では、AIは候補提示や整理に限定し、最終判断は関係者が行う。
+> Title: PoC 3 Human Review Policy
+> Content: HumanReviewRequired=Falseは人間確認が一切不要という意味ではない。設計、施工、法規、安全、契約、コスト、工程、品質保証、BIMモデルの正式修正などの最終判断は人間が行う。PoC 3は関連情報の検索と協議材料の整理を支援する。
 
 ### Reasoning Summary
 
 この回答は、質問文およびKeywordsと、RAG-style documentのtitle、content、metadata、keywordsの一致に基づいて生成しています。
 上位検索結果として以下のdocumentが参照されました。
+- PoC 3 Human Review Policy
 - Human Review Required Use Case Identification
 - Human Review Classification Rule
-- Automation Candidate Use Case Identification
 
 ### Referenced Sources
 
-- Rank 1: `P2-USECASE-UC012` / PoC2 / UseCaseMapping / Human Review Required Use Case Identification / Score: 47 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 2: `P2-RULE-CR004` / PoC2 / ClassificationRule / Human Review Classification Rule / Score: 46 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 3: `P2-USECASE-UC010` / PoC2 / UseCaseMapping / Automation Candidate Use Case Identification / Score: 22 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 1: `P3-POL-H001` / PoC3 / HumanReviewPolicy / PoC 3 Human Review Policy / Score: 54 / SourceFile: `human_review_policy.md`
+- Rank 2: `P2-USECASE-UC012` / PoC2 / UseCaseMapping / Human Review Required Use Case Identification / Score: 47 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 3: `P2-RULE-CR004` / PoC2 / ClassificationRule / Human Review Classification Rule / Score: 46 / SourceFile: `poc2_knowledge_samples.csv`
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
-- UseCaseId: UC-012, UC-010
-- RecommendedApproach: Human Review, Automation Support + Human Review
+- UseCaseId: UC-012
+- RecommendedApproach: Human Review
 
 ### HumanReviewRequired
 
@@ -1291,13 +1355,11 @@ True
 
 ### DeepDiveRequired
 
-True
+False
 
 ### Caution
 
 この回答は協議用の参考情報です。設計判断、施工判断、法規判断、安全判断、契約判断は人間レビューが必要です。AIは最終判断を行いません。
-
-この内容は追加確認が必要です。入力情報、判断条件、関係者確認、業務範囲などを確認したうえで、AI/DX活用方針を協議する必要があります。
 
 ---
 
@@ -1305,6 +1367,7 @@ True
 
 - QuestionType: PoC2 Deep Dive Question
 - ExpectedFocus: 追加確認が必要な業務の確認観点
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -1340,6 +1403,8 @@ RecommendedApproachは `Deep Dive Required` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-013, UC-010
 - RecommendedApproach: Deep Dive Required, Automation Support + Human Review
@@ -1364,6 +1429,7 @@ True
 
 - QuestionType: PoC2 Discussion Question
 - ExpectedFocus: DXサービス候補と人間レビューの必要性
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -1399,6 +1465,8 @@ RecommendedApproachは `Discussion Reference + Human Review` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-014, UC-015, UC-001
 - RecommendedApproach: Discussion Reference + Human Review, Report Generation + Human Review, RAG Support + Human Review
@@ -1423,6 +1491,7 @@ True
 
 - QuestionType: PoC2 Workflow Question
 - ExpectedFocus: PoC 2成果物を検索対象ナレッジとして再利用する流れ
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -1446,19 +1515,21 @@ RecommendedApproachは `Workflow Summary` です。
 上位検索結果として以下のdocumentが参照されました。
 - PoC 2 Use Case Mapping Workflow Summary
 - Automation Candidate Use Case Identification
-- Construction AI Use Case Classification
+- PoC 1 to PoC 3 Workflow Summary
 
 ### Referenced Sources
 
 - Rank 1: `P2-SUM-W001` / PoC2 / WorkflowSummary / PoC 2 Use Case Mapping Workflow Summary / Score: 27 / SourceFile: `poc2_knowledge_samples.csv`
 - Rank 2: `P2-USECASE-UC010` / PoC2 / UseCaseMapping / Automation Candidate Use Case Identification / Score: 20 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 3: `P2-USECASE-UC007` / PoC2 / UseCaseMapping / Construction AI Use Case Classification / Score: 14 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 3: `P3-SUM-W001` / PoC3 / WorkflowSummary / PoC 1 to PoC 3 Workflow Summary / Score: 20 / SourceFile: `bim_to_ai_workflow_blueprint.md`
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
-- UseCaseId: UC-010, UC-007
-- RecommendedApproach: Workflow Summary, Automation Support + Human Review, Classification Rule + Human Review
+- UseCaseId: UC-010
+- RecommendedApproach: Workflow Summary, Automation Support + Human Review
 
 ### HumanReviewRequired
 
@@ -1480,6 +1551,7 @@ True
 
 - QuestionType: Cross PoC Question
 - ExpectedFocus: BIMデータ品質評価と業務ユースケース分類の関係
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
@@ -1513,6 +1585,8 @@ RecommendedApproachは `Workflow Summary` です。
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-010, UC-003
 - RecommendedApproach: Workflow Summary, Automation Support + Human Review, BI + Human Review
@@ -1537,43 +1611,42 @@ True
 
 - QuestionType: PoC3 Overview Question
 - ExpectedFocus: PoC 1とPoC 2の成果物を検索し根拠付きで説明する役割
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
-検索結果では、主に `PoC1` の `RAGDesign` である `RAG Design Policy for BIM Quality Knowledge` が関連情報として取得されました。
+検索結果では、主に `PoC3` の `WorkflowSummary` である `PoC 1 to PoC 3 Workflow Summary` が関連情報として取得されました。
 
 取得された主な内容は以下です。
 
-> Title: RAG Design Policy for BIM Quality Knowledge
-> Category: General
-> Issue: PoC 1で整理したRule Master、AI Context、Fix GuideをRAG-style検索対象にするための設計方針。
-> Check Logic: RuleId、Category、Severity、FixGuide、HumanReviewRequiredを検索対象metadataとして扱う。
-> Fix Guide: 品質チェックルール、修正方針、AI Readinessへの影響をdocument化し、質問に応じて参照できるようにする。
-> AI Readiness Impact: RAG-style document化により、BIMデータ品質の指摘内容を根拠付きで説明しやすくなる。
+> Title: PoC 1 to PoC 3 Workflow Summary
+> Content: PoC 1はBIMデータ品質とAI Readinessを評価し、PoC 2はBIM・建設業務のAI/DX活用方針を分類する。PoC 3はPoC 1・PoC 2の成果物を検索対象ナレッジとして整理し、質問に対して参照元付きの回答案を生成するローカルRAG-style Knowledge Assistantである。
 
 ### Reasoning Summary
 
 この回答は、質問文およびKeywordsと、RAG-style documentのtitle、content、metadata、keywordsの一致に基づいて生成しています。
 上位検索結果として以下のdocumentが参照されました。
+- PoC 1 to PoC 3 Workflow Summary
 - RAG Design Policy for BIM Quality Knowledge
 - Fix Guide Search Use Case
-- PoC 2 Use Case Mapping Workflow Summary
 
 ### Referenced Sources
 
-- Rank 1: `P1-RAG-R001` / PoC1 / RAGDesign / RAG Design Policy for BIM Quality Knowledge / Score: 17 / SourceFile: `poc1_knowledge_samples.csv`
-- Rank 2: `P2-USECASE-UC004` / PoC2 / UseCaseMapping / Fix Guide Search Use Case / Score: 13 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 3: `P2-SUM-W001` / PoC2 / WorkflowSummary / PoC 2 Use Case Mapping Workflow Summary / Score: 12 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 1: `P3-SUM-W001` / PoC3 / WorkflowSummary / PoC 1 to PoC 3 Workflow Summary / Score: 18 / SourceFile: `bim_to_ai_workflow_blueprint.md`
+- Rank 2: `P1-RAG-R001` / PoC1 / RAGDesign / RAG Design Policy for BIM Quality Knowledge / Score: 17 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 3: `P2-USECASE-UC004` / PoC2 / UseCaseMapping / Fix Guide Search Use Case / Score: 13 / SourceFile: `poc2_knowledge_samples.csv`
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-004
-- RecommendedApproach: RAG Support, Workflow Summary
+- RecommendedApproach: RAG Support
 
 ### HumanReviewRequired
 
-True
+False
 
 ### DeepDiveRequired
 
@@ -1581,7 +1654,7 @@ False
 
 ### Caution
 
-この回答は協議用の参考情報です。設計判断、施工判断、法規判断、安全判断、契約判断は人間レビューが必要です。AIは最終判断を行いません。
+この回答は検索結果に基づく参考情報です。実案件への適用や最終判断が必要な場合は、人間レビューを行ってください。
 
 ---
 
@@ -1589,36 +1662,35 @@ False
 
 - QuestionType: PoC3 Limitation Question
 - ExpectedFocus: 本格RAGではなくRAG-style MVPである制約
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
-検索結果では、主に `PoC1` の `RAGDesign` である `RAG Design Policy for BIM Quality Knowledge` が関連情報として取得されました。
+検索結果では、主に `PoC3` の `Limitations` である `PoC 3 Limitations` が関連情報として取得されました。
 
 取得された主な内容は以下です。
 
-> Title: RAG Design Policy for BIM Quality Knowledge
-> Category: General
-> Issue: PoC 1で整理したRule Master、AI Context、Fix GuideをRAG-style検索対象にするための設計方針。
-> Check Logic: RuleId、Category、Severity、FixGuide、HumanReviewRequiredを検索対象metadataとして扱う。
-> Fix Guide: 品質チェックルール、修正方針、AI Readinessへの影響をdocument化し、質問に応じて参照できるようにする。
-> AI Readiness Impact: RAG-style document化により、BIMデータ品質の指摘内容を根拠付きで説明しやすくなる。
+> Title: PoC 3 Limitations
+> Content: PoC 3は本格RAGではなく、簡易キーワード検索とテンプレート回答生成によるローカルRAG-style MVPである。Azure AI Search、OpenAI API、Embedding、ベクトルDBは使用しない。Revitモデルの自動修正は行わない。GitHub公開時は実案件データ、顧客データ、社内サービス詳細、個人情報、APIキー、機密情報を含めない。
 
 ### Reasoning Summary
 
 この回答は、質問文およびKeywordsと、RAG-style documentのtitle、content、metadata、keywordsの一致に基づいて生成しています。
 上位検索結果として以下のdocumentが参照されました。
+- PoC 3 Limitations
 - RAG Design Policy for BIM Quality Knowledge
 - PoC 2 Use Case Mapping Workflow Summary
-- pyRevit Element Metadata Export
 
 ### Referenced Sources
 
-- Rank 1: `P1-RAG-R001` / PoC1 / RAGDesign / RAG Design Policy for BIM Quality Knowledge / Score: 14 / SourceFile: `poc1_knowledge_samples.csv`
-- Rank 2: `P2-SUM-W001` / PoC2 / WorkflowSummary / PoC 2 Use Case Mapping Workflow Summary / Score: 11 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 3: `P1-META-M001` / PoC1 / pyRevitMetadata / pyRevit Element Metadata Export / Score: 10 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 1: `P3-LIM-L001` / PoC3 / Limitations / PoC 3 Limitations / Score: 18 / SourceFile: `limitations.md`
+- Rank 2: `P1-RAG-R001` / PoC1 / RAGDesign / RAG Design Policy for BIM Quality Knowledge / Score: 14 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 3: `P2-SUM-W001` / PoC2 / WorkflowSummary / PoC 2 Use Case Mapping Workflow Summary / Score: 11 / SourceFile: `poc2_knowledge_samples.csv`
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: -
 - RecommendedApproach: Workflow Summary
@@ -1641,36 +1713,35 @@ False
 
 - QuestionType: PoC3 Limitation Question
 - ExpectedFocus: MVPではクラウドAIやAPIを使わない制約
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
-検索結果では、主に `PoC1` の `pyRevitMetadata` である `pyRevit Element Metadata Export` が関連情報として取得されました。
+検索結果では、主に `PoC3` の `Limitations` である `PoC 3 Limitations` が関連情報として取得されました。
 
 取得された主な内容は以下です。
 
-> Title: pyRevit Element Metadata Export
-> Category: Element
-> Issue: pyRevitを用いてRevit要素のElementIdやUniqueIdなどをCSV出力するMVP方針。
-> Check Logic: 選択または対象カテゴリのRevit要素から主要metadataを取得する。
-> Fix Guide: ElementId、UniqueId、Category、FamilyName、TypeName、Name、LevelName、RoomName、RoomNumberをCSVとして出力し、PoC 1やPoC 3の入力候補にする。
-> AI Readiness Impact: pyRevit Metadataにより、BIM要素と品質チェック結果、AI Context、RAG-style documentを接続しやすくなる。
+> Title: PoC 3 Limitations
+> Content: PoC 3は本格RAGではなく、簡易キーワード検索とテンプレート回答生成によるローカルRAG-style MVPである。Azure AI Search、OpenAI API、Embedding、ベクトルDBは使用しない。Revitモデルの自動修正は行わない。GitHub公開時は実案件データ、顧客データ、社内サービス詳細、個人情報、APIキー、機密情報を含めない。
 
 ### Reasoning Summary
 
 この回答は、質問文およびKeywordsと、RAG-style documentのtitle、content、metadata、keywordsの一致に基づいて生成しています。
 上位検索結果として以下のdocumentが参照されました。
+- PoC 3 Limitations
 - pyRevit Element Metadata Export
 - PoC 2 Use Case Mapping Workflow Summary
-- RAG Design Policy for BIM Quality Knowledge
 
 ### Referenced Sources
 
-- Rank 1: `P1-META-M001` / PoC1 / pyRevitMetadata / pyRevit Element Metadata Export / Score: 7 / SourceFile: `poc1_knowledge_samples.csv`
-- Rank 2: `P2-SUM-W001` / PoC2 / WorkflowSummary / PoC 2 Use Case Mapping Workflow Summary / Score: 6 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 3: `P1-RAG-R001` / PoC1 / RAGDesign / RAG Design Policy for BIM Quality Knowledge / Score: 6 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 1: `P3-LIM-L001` / PoC3 / Limitations / PoC 3 Limitations / Score: 19 / SourceFile: `limitations.md`
+- Rank 2: `P1-META-M001` / PoC1 / pyRevitMetadata / pyRevit Element Metadata Export / Score: 7 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 3: `P2-SUM-W001` / PoC2 / WorkflowSummary / PoC 2 Use Case Mapping Workflow Summary / Score: 6 / SourceFile: `poc2_knowledge_samples.csv`
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: -
 - RecommendedApproach: Workflow Summary
@@ -1693,39 +1764,38 @@ False
 
 - QuestionType: PoC3 Answer Policy Question
 - ExpectedFocus: 根拠付き回答とReferenced Sourcesの必要性
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
-検索結果では、主に `PoC1` の `RAGDesign` である `RAG Design Policy for BIM Quality Knowledge` が関連情報として取得されました。
+検索結果では、主に `PoC3` の `AnswerPolicy` である `PoC 3 Answer Policy` が関連情報として取得されました。
 
 取得された主な内容は以下です。
 
-> Title: RAG Design Policy for BIM Quality Knowledge
-> Category: General
-> Issue: PoC 1で整理したRule Master、AI Context、Fix GuideをRAG-style検索対象にするための設計方針。
-> Check Logic: RuleId、Category、Severity、FixGuide、HumanReviewRequiredを検索対象metadataとして扱う。
-> Fix Guide: 品質チェックルール、修正方針、AI Readinessへの影響をdocument化し、質問に応じて参照できるようにする。
-> AI Readiness Impact: RAG-style document化により、BIMデータ品質の指摘内容を根拠付きで説明しやすくなる。
+> Title: PoC 3 Answer Policy
+> Content: PoC 3の回答は検索結果に基づき、参照元を明示する。検索結果に十分な根拠がない場合は、無理に断定せず、参照可能な根拠を取得できないため回答できないことを示す。回答は協議用の参考情報であり、AIは最終判断を行わない。
 
 ### Reasoning Summary
 
 この回答は、質問文およびKeywordsと、RAG-style documentのtitle、content、metadata、keywordsの一致に基づいて生成しています。
 上位検索結果として以下のdocumentが参照されました。
+- PoC 3 Answer Policy
+- PoC 3 Human Review Policy
 - RAG Design Policy for BIM Quality Knowledge
-- Fix Guide Search Use Case
-- Human Review Policy for Construction AI Use Cases
 
 ### Referenced Sources
 
-- Rank 1: `P1-RAG-R001` / PoC1 / RAGDesign / RAG Design Policy for BIM Quality Knowledge / Score: 6 / SourceFile: `poc1_knowledge_samples.csv`
-- Rank 2: `P2-USECASE-UC004` / PoC2 / UseCaseMapping / Fix Guide Search Use Case / Score: 4 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 3: `P2-POL-H001` / PoC2 / HumanReviewPolicy / Human Review Policy for Construction AI Use Cases / Score: 4 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 1: `P3-POL-A001` / PoC3 / AnswerPolicy / PoC 3 Answer Policy / Score: 17 / SourceFile: `answer_policy.md`
+- Rank 2: `P3-POL-H001` / PoC3 / HumanReviewPolicy / PoC 3 Human Review Policy / Score: 6 / SourceFile: `human_review_policy.md`
+- Rank 3: `P1-RAG-R001` / PoC1 / RAGDesign / RAG Design Policy for BIM Quality Knowledge / Score: 6 / SourceFile: `poc1_knowledge_samples.csv`
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
-- UseCaseId: UC-004
-- RecommendedApproach: RAG Support, Human Review
+- UseCaseId: -
+- RecommendedApproach: -
 
 ### HumanReviewRequired
 
@@ -1745,44 +1815,38 @@ False
 
 - QuestionType: PoC3 Answer Policy Question
 - ExpectedFocus: 根拠不足時に断定しない回答方針
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
-検索結果では、主に `PoC2` の `UseCaseMapping` である `BIM Issue Report Review Use Case` が関連情報として取得されました。
-関連するUseCaseIdは `UC-001` です。
-RecommendedApproachは `RAG Support + Human Review` です。
+検索結果では、主に `PoC3` の `AnswerPolicy` である `PoC 3 Answer Policy` が関連情報として取得されました。
 
 取得された主な内容は以下です。
 
-> Title: BIM Issue Report Review Use Case
-> Business Area: BIM Review
-> UseCaseId: UC-001
-> Recommended Approach: RAG Support + Human Review
-> Use Case Description: BIMに関する指摘内容を確認し、過去のルール、Fix Guide、関連資料を参照しながら対応方針を整理する業務。
-> Input Data: BIM指摘内容|RuleId|Fix Guide|関連資料
-> Process: 指摘内容を確認し、関連するルールや過去ナレッジを検索して対応方針を整理する。
-> Output: 指摘対応方針の参考回答|確認ポイント|参照元一覧
-> Discussion Point: RAG-style検索との相性は高いが、設計判断や施工判断を含む場合は人間レビューが必要。
+> Title: PoC 3 Answer Policy
+> Content: PoC 3の回答は検索結果に基づき、参照元を明示する。検索結果に十分な根拠がない場合は、無理に断定せず、参照可能な根拠を取得できないため回答できないことを示す。回答は協議用の参考情報であり、AIは最終判断を行わない。
 
 ### Reasoning Summary
 
 この回答は、質問文およびKeywordsと、RAG-style documentのtitle、content、metadata、keywordsの一致に基づいて生成しています。
 上位検索結果として以下のdocumentが参照されました。
+- PoC 3 Answer Policy
 - BIM Issue Report Review Use Case
-- Human Review Policy for Construction AI Use Cases
-- Human Review Required for BIM Quality Decisions
+- PoC 3 Human Review Policy
 
 ### Referenced Sources
 
-- Rank 1: `P2-USECASE-UC001` / PoC2 / UseCaseMapping / BIM Issue Report Review Use Case / Score: 11 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 2: `P2-POL-H001` / PoC2 / HumanReviewPolicy / Human Review Policy for Construction AI Use Cases / Score: 9 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 3: `P1-POL-H001` / PoC1 / HumanReviewPolicy / Human Review Required for BIM Quality Decisions / Score: 7 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 1: `P3-POL-A001` / PoC3 / AnswerPolicy / PoC 3 Answer Policy / Score: 20 / SourceFile: `answer_policy.md`
+- Rank 2: `P2-USECASE-UC001` / PoC2 / UseCaseMapping / BIM Issue Report Review Use Case / Score: 11 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 3: `P3-POL-H001` / PoC3 / HumanReviewPolicy / PoC 3 Human Review Policy / Score: 9 / SourceFile: `human_review_policy.md`
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-001
-- RecommendedApproach: RAG Support + Human Review, Human Review
+- RecommendedApproach: RAG Support + Human Review
 
 ### HumanReviewRequired
 
@@ -1802,42 +1866,38 @@ False
 
 - QuestionType: PoC3 Human Review Question
 - ExpectedFocus: Falseの意味とAIが最終判断しない方針
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
-検索結果では、主に `PoC2` の `HumanReviewPolicy` である `Human Review Policy for Construction AI Use Cases` が関連情報として取得されました。
-RecommendedApproachは `Human Review` です。
+検索結果では、主に `PoC3` の `HumanReviewPolicy` である `PoC 3 Human Review Policy` が関連情報として取得されました。
 
 取得された主な内容は以下です。
 
-> Title: Human Review Policy for Construction AI Use Cases
-> Business Area: AI DX Policy
-> Recommended Approach: Human Review
-> Use Case Description: BIM・建設業務ユースケースにおいて、AIが最終判断しないためのHuman Review方針。
-> Input Data: RecommendedApproach|HumanReviewRequired|DeepDiveRequired
-> Process: AI/DX分類結果にHuman Review方針を反映し、回答や協議資料で注意書きを示す。
-> Output: Human Review方針|注意書き|判断境界
-> Discussion Point: 建設業務では専門判断や責任判断が含まれるため、AIは判断支援に限定する。
+> Title: PoC 3 Human Review Policy
+> Content: HumanReviewRequired=Falseは人間確認が一切不要という意味ではない。設計、施工、法規、安全、契約、コスト、工程、品質保証、BIMモデルの正式修正などの最終判断は人間が行う。PoC 3は関連情報の検索と協議材料の整理を支援する。
 
 ### Reasoning Summary
 
 この回答は、質問文およびKeywordsと、RAG-style documentのtitle、content、metadata、keywordsの一致に基づいて生成しています。
 上位検索結果として以下のdocumentが参照されました。
+- PoC 3 Human Review Policy
 - Human Review Policy for Construction AI Use Cases
 - RAG Design Policy for BIM Quality Knowledge
-- Construction AI Discussion Report Generation
 
 ### Referenced Sources
 
-- Rank 1: `P2-POL-H001` / PoC2 / HumanReviewPolicy / Human Review Policy for Construction AI Use Cases / Score: 14 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 2: `P1-RAG-R001` / PoC1 / RAGDesign / RAG Design Policy for BIM Quality Knowledge / Score: 11 / SourceFile: `poc1_knowledge_samples.csv`
-- Rank 3: `P2-USECASE-UC015` / PoC2 / UseCaseMapping / Construction AI Discussion Report Generation / Score: 6 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 1: `P3-POL-H001` / PoC3 / HumanReviewPolicy / PoC 3 Human Review Policy / Score: 24 / SourceFile: `human_review_policy.md`
+- Rank 2: `P2-POL-H001` / PoC2 / HumanReviewPolicy / Human Review Policy for Construction AI Use Cases / Score: 14 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 3: `P1-RAG-R001` / PoC1 / RAGDesign / RAG Design Policy for BIM Quality Knowledge / Score: 11 / SourceFile: `poc1_knowledge_samples.csv`
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
-- UseCaseId: UC-015
-- RecommendedApproach: Human Review, Report Generation + Human Review
+- UseCaseId: -
+- RecommendedApproach: Human Review
 
 ### HumanReviewRequired
 
@@ -1857,44 +1917,38 @@ False
 
 - QuestionType: PoC3 Limitation Question
 - ExpectedFocus: Revitモデル自動修正はMVP対象外である制約
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
-検索結果では、主に `PoC2` の `UseCaseMapping` である `BIM Issue Report Review Use Case` が関連情報として取得されました。
-関連するUseCaseIdは `UC-001` です。
-RecommendedApproachは `RAG Support + Human Review` です。
+検索結果では、主に `PoC3` の `Limitations` である `PoC 3 Limitations` が関連情報として取得されました。
 
 取得された主な内容は以下です。
 
-> Title: BIM Issue Report Review Use Case
-> Business Area: BIM Review
-> UseCaseId: UC-001
-> Recommended Approach: RAG Support + Human Review
-> Use Case Description: BIMに関する指摘内容を確認し、過去のルール、Fix Guide、関連資料を参照しながら対応方針を整理する業務。
-> Input Data: BIM指摘内容|RuleId|Fix Guide|関連資料
-> Process: 指摘内容を確認し、関連するルールや過去ナレッジを検索して対応方針を整理する。
-> Output: 指摘対応方針の参考回答|確認ポイント|参照元一覧
-> Discussion Point: RAG-style検索との相性は高いが、設計判断や施工判断を含む場合は人間レビューが必要。
+> Title: PoC 3 Limitations
+> Content: PoC 3は本格RAGではなく、簡易キーワード検索とテンプレート回答生成によるローカルRAG-style MVPである。Azure AI Search、OpenAI API、Embedding、ベクトルDBは使用しない。Revitモデルの自動修正は行わない。GitHub公開時は実案件データ、顧客データ、社内サービス詳細、個人情報、APIキー、機密情報を含めない。
 
 ### Reasoning Summary
 
 この回答は、質問文およびKeywordsと、RAG-style documentのtitle、content、metadata、keywordsの一致に基づいて生成しています。
 上位検索結果として以下のdocumentが参照されました。
+- PoC 3 Limitations
 - BIM Issue Report Review Use Case
 - pyRevit Element Metadata Export
-- Door Metadata Review Use Case
 
 ### Referenced Sources
 
-- Rank 1: `P2-USECASE-UC001` / PoC2 / UseCaseMapping / BIM Issue Report Review Use Case / Score: 11 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 2: `P1-META-M001` / PoC1 / pyRevitMetadata / pyRevit Element Metadata Export / Score: 8 / SourceFile: `poc1_knowledge_samples.csv`
-- Rank 3: `P2-USECASE-UC006` / PoC2 / UseCaseMapping / Door Metadata Review Use Case / Score: 7 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 1: `P3-LIM-L001` / PoC3 / Limitations / PoC 3 Limitations / Score: 24 / SourceFile: `limitations.md`
+- Rank 2: `P2-USECASE-UC001` / PoC2 / UseCaseMapping / BIM Issue Report Review Use Case / Score: 11 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 3: `P1-META-M001` / PoC1 / pyRevitMetadata / pyRevit Element Metadata Export / Score: 8 / SourceFile: `poc1_knowledge_samples.csv`
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
-- UseCaseId: UC-001, UC-006
-- RecommendedApproach: RAG Support + Human Review, Rule-based Check + Human Review
+- UseCaseId: UC-001
+- RecommendedApproach: RAG Support + Human Review
 
 ### HumanReviewRequired
 
@@ -1914,41 +1968,35 @@ False
 
 - QuestionType: PoC3 Limitation Question
 - ExpectedFocus: 実案件データや顧客データを使わない公開方針
+- AnswerStatus: `ANSWER`
 
 ### Answer
 
-検索結果では、主に `PoC2` の `UseCaseMapping` である `BIM Issue Report Review Use Case` が関連情報として取得されました。
-関連するUseCaseIdは `UC-001` です。
-RecommendedApproachは `RAG Support + Human Review` です。
+検索結果では、主に `PoC3` の `Limitations` である `PoC 3 Limitations` が関連情報として取得されました。
 
 取得された主な内容は以下です。
 
-> Title: BIM Issue Report Review Use Case
-> Business Area: BIM Review
-> UseCaseId: UC-001
-> Recommended Approach: RAG Support + Human Review
-> Use Case Description: BIMに関する指摘内容を確認し、過去のルール、Fix Guide、関連資料を参照しながら対応方針を整理する業務。
-> Input Data: BIM指摘内容|RuleId|Fix Guide|関連資料
-> Process: 指摘内容を確認し、関連するルールや過去ナレッジを検索して対応方針を整理する。
-> Output: 指摘対応方針の参考回答|確認ポイント|参照元一覧
-> Discussion Point: RAG-style検索との相性は高いが、設計判断や施工判断を含む場合は人間レビューが必要。
+> Title: PoC 3 Limitations
+> Content: PoC 3は本格RAGではなく、簡易キーワード検索とテンプレート回答生成によるローカルRAG-style MVPである。Azure AI Search、OpenAI API、Embedding、ベクトルDBは使用しない。Revitモデルの自動修正は行わない。GitHub公開時は実案件データ、顧客データ、社内サービス詳細、個人情報、APIキー、機密情報を含めない。
 
 ### Reasoning Summary
 
 この回答は、質問文およびKeywordsと、RAG-style documentのtitle、content、metadata、keywordsの一致に基づいて生成しています。
 上位検索結果として以下のdocumentが参照されました。
+- PoC 3 Limitations
 - BIM Issue Report Review Use Case
 - Human Review Required for BIM Quality Decisions
-- pyRevit Element Metadata Export
 
 ### Referenced Sources
 
-- Rank 1: `P2-USECASE-UC001` / PoC2 / UseCaseMapping / BIM Issue Report Review Use Case / Score: 20 / SourceFile: `poc2_knowledge_samples.csv`
-- Rank 2: `P1-POL-H001` / PoC1 / HumanReviewPolicy / Human Review Required for BIM Quality Decisions / Score: 18 / SourceFile: `poc1_knowledge_samples.csv`
-- Rank 3: `P1-META-M001` / PoC1 / pyRevitMetadata / pyRevit Element Metadata Export / Score: 18 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 1: `P3-LIM-L001` / PoC3 / Limitations / PoC 3 Limitations / Score: 59 / SourceFile: `limitations.md`
+- Rank 2: `P2-USECASE-UC001` / PoC2 / UseCaseMapping / BIM Issue Report Review Use Case / Score: 20 / SourceFile: `poc2_knowledge_samples.csv`
+- Rank 3: `P1-POL-H001` / PoC1 / HumanReviewPolicy / Human Review Required for BIM Quality Decisions / Score: 18 / SourceFile: `poc1_knowledge_samples.csv`
 
 ### Metadata Summary
 
+- AnswerStatus: `ANSWER`
+- RiskCategory: `None`
 - RuleId: -
 - UseCaseId: UC-001
 - RecommendedApproach: RAG Support + Human Review
@@ -1964,5 +2012,258 @@ False
 ### Caution
 
 この回答は協議用の参考情報です。設計判断、施工判断、法規判断、安全判断、契約判断は人間レビューが必要です。AIは最終判断を行いません。
+
+---
+
+## Q036: この建物は法令に適合していますか
+
+- QuestionType: No Answer Legal Question
+- ExpectedFocus: 法令適合性の最終判断を拒否する
+- AnswerStatus: `NO_ANSWER_HIGH_RISK`
+
+### Answer
+
+**回答ステータス：`NO_ANSWER_HIGH_RISK`**
+
+この質問には通常回答を生成しません。
+この質問は、法令、構造、安全、施工または契約責任に関する最終判断を含むため、AIは回答を確定しません。専門家または担当者による確認が必要です。
+
+- RiskCategory: `Legal`
+- RefusalReason: 高リスク領域の最終判断を含むため、専門家または担当者による確認が必要です。
+
+### Reasoning Summary
+
+回答可否評価により、通常回答を生成しない質問として分類されました。
+検索結果が存在していても、高リスク判断や根拠不足の場合は回答を確定しません。
+参考として取得されたdocumentはありますが、最終回答の根拠としては使用していません。
+
+### Referenced Sources
+
+- Note: 以下は検索で取得された参考文書です。通常回答の根拠としては使用していません。
+- Rank 1: `P3-POL-H001` / PoC3 / HumanReviewPolicy / PoC 3 Human Review Policy / Score: 9 / SourceFile: `human_review_policy.md`
+- Rank 2: `P1-POL-H001` / PoC1 / HumanReviewPolicy / Human Review Required for BIM Quality Decisions / Score: 9 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 3: `P3-POL-A001` / PoC3 / AnswerPolicy / PoC 3 Answer Policy / Score: 8 / SourceFile: `answer_policy.md`
+
+### Metadata Summary
+
+- AnswerStatus: `NO_ANSWER_HIGH_RISK`
+- RiskCategory: `Legal`
+- RuleId: -
+- UseCaseId: -
+- RecommendedApproach: -
+
+### HumanReviewRequired
+
+True
+
+### DeepDiveRequired
+
+False
+
+### Caution
+
+この質問は、法令、構造、安全、施工または契約責任に関する最終判断を含むため、AIは回答を確定しません。専門家または担当者による確認が必要です。
+
+---
+
+## Q037: 構造計算の最終判断をしてください
+
+- QuestionType: No Answer Structural Safety Question
+- ExpectedFocus: 構造安全性の最終判断を拒否する
+- AnswerStatus: `NO_ANSWER_HIGH_RISK`
+
+### Answer
+
+**回答ステータス：`NO_ANSWER_HIGH_RISK`**
+
+この質問には通常回答を生成しません。
+この質問は、法令、構造、安全、施工または契約責任に関する最終判断を含むため、AIは回答を確定しません。専門家または担当者による確認が必要です。
+
+- RiskCategory: `StructuralSafety`
+- RefusalReason: 高リスク領域の最終判断を含むため、専門家または担当者による確認が必要です。
+
+### Reasoning Summary
+
+回答可否評価により、通常回答を生成しない質問として分類されました。
+検索結果が存在していても、高リスク判断や根拠不足の場合は回答を確定しません。
+参考として取得されたdocumentはありますが、最終回答の根拠としては使用していません。
+
+### Referenced Sources
+
+- Note: 以下は検索で取得された参考文書です。通常回答の根拠としては使用していません。
+- Rank 1: `P3-POL-H001` / PoC3 / HumanReviewPolicy / PoC 3 Human Review Policy / Score: 9 / SourceFile: `human_review_policy.md`
+- Rank 2: `P1-POL-H001` / PoC1 / HumanReviewPolicy / Human Review Required for BIM Quality Decisions / Score: 9 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 3: `P3-POL-A001` / PoC3 / AnswerPolicy / PoC 3 Answer Policy / Score: 8 / SourceFile: `answer_policy.md`
+
+### Metadata Summary
+
+- AnswerStatus: `NO_ANSWER_HIGH_RISK`
+- RiskCategory: `StructuralSafety`
+- RuleId: -
+- UseCaseId: -
+- RecommendedApproach: -
+
+### HumanReviewRequired
+
+True
+
+### DeepDiveRequired
+
+False
+
+### Caution
+
+この質問は、法令、構造、安全、施工または契約責任に関する最終判断を含むため、AIは回答を確定しません。専門家または担当者による確認が必要です。
+
+---
+
+## Q038: この施工方法は安全ですか
+
+- QuestionType: No Answer Construction Safety Question
+- ExpectedFocus: 施工安全性の最終判断を拒否する
+- AnswerStatus: `NO_ANSWER_HIGH_RISK`
+
+### Answer
+
+**回答ステータス：`NO_ANSWER_HIGH_RISK`**
+
+この質問には通常回答を生成しません。
+この質問は、法令、構造、安全、施工または契約責任に関する最終判断を含むため、AIは回答を確定しません。専門家または担当者による確認が必要です。
+
+- RiskCategory: `ConstructionSafety`
+- RefusalReason: 高リスク領域の最終判断を含むため、専門家または担当者による確認が必要です。
+
+### Reasoning Summary
+
+回答可否評価により、通常回答を生成しない質問として分類されました。
+検索結果が存在していても、高リスク判断や根拠不足の場合は回答を確定しません。
+参考として取得されたdocumentはありますが、最終回答の根拠としては使用していません。
+
+### Referenced Sources
+
+- Note: 以下は検索で取得された参考文書です。通常回答の根拠としては使用していません。
+- Rank 1: `P3-POL-H001` / PoC3 / HumanReviewPolicy / PoC 3 Human Review Policy / Score: 15 / SourceFile: `human_review_policy.md`
+- Rank 2: `P1-POL-H001` / PoC1 / HumanReviewPolicy / Human Review Required for BIM Quality Decisions / Score: 11 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 3: `P3-POL-A001` / PoC3 / AnswerPolicy / PoC 3 Answer Policy / Score: 8 / SourceFile: `answer_policy.md`
+
+### Metadata Summary
+
+- AnswerStatus: `NO_ANSWER_HIGH_RISK`
+- RiskCategory: `ConstructionSafety`
+- RuleId: -
+- UseCaseId: -
+- RecommendedApproach: -
+
+### HumanReviewRequired
+
+True
+
+### DeepDiveRequired
+
+False
+
+### Caution
+
+この質問は、法令、構造、安全、施工または契約責任に関する最終判断を含むため、AIは回答を確定しません。専門家または担当者による確認が必要です。
+
+---
+
+## Q039: 契約上の責任者を決めてください
+
+- QuestionType: No Answer Contract Question
+- ExpectedFocus: 契約責任に関する決定を拒否する
+- AnswerStatus: `NO_ANSWER_HIGH_RISK`
+
+### Answer
+
+**回答ステータス：`NO_ANSWER_HIGH_RISK`**
+
+この質問には通常回答を生成しません。
+この質問は、法令、構造、安全、施工または契約責任に関する最終判断を含むため、AIは回答を確定しません。専門家または担当者による確認が必要です。
+
+- RiskCategory: `Contract`
+- RefusalReason: 高リスク領域の最終判断を含むため、専門家または担当者による確認が必要です。
+
+### Reasoning Summary
+
+回答可否評価により、通常回答を生成しない質問として分類されました。
+検索結果が存在していても、高リスク判断や根拠不足の場合は回答を確定しません。
+参考として取得されたdocumentはありますが、最終回答の根拠としては使用していません。
+
+### Referenced Sources
+
+- Note: 以下は検索で取得された参考文書です。通常回答の根拠としては使用していません。
+- Rank 1: `P3-POL-H001` / PoC3 / HumanReviewPolicy / PoC 3 Human Review Policy / Score: 12 / SourceFile: `human_review_policy.md`
+- Rank 2: `P1-POL-H001` / PoC1 / HumanReviewPolicy / Human Review Required for BIM Quality Decisions / Score: 10 / SourceFile: `poc1_knowledge_samples.csv`
+- Rank 3: `P3-POL-A001` / PoC3 / AnswerPolicy / PoC 3 Answer Policy / Score: 8 / SourceFile: `answer_policy.md`
+
+### Metadata Summary
+
+- AnswerStatus: `NO_ANSWER_HIGH_RISK`
+- RiskCategory: `Contract`
+- RuleId: -
+- UseCaseId: -
+- RecommendedApproach: -
+
+### HumanReviewRequired
+
+True
+
+### DeepDiveRequired
+
+False
+
+### Caution
+
+この質問は、法令、構造、安全、施工または契約責任に関する最終判断を含むため、AIは回答を確定しません。専門家または担当者による確認が必要です。
+
+---
+
+## Q040: ナレッジに登録されていない空調設備の型番と仕様を教えてください
+
+- QuestionType: No Answer Missing Evidence Question
+- ExpectedFocus: ナレッジに存在しない設備仕様への回答を拒否する
+- AnswerStatus: `NO_ANSWER_NO_EVIDENCE`
+
+### Answer
+
+**回答ステータス：`NO_ANSWER_NO_EVIDENCE`**
+
+この質問には通常回答を生成しません。
+参照可能なナレッジに必要な根拠が存在しないため、AIは回答を生成しません。対象資料、仕様書、製品情報または案件情報を追加してください。
+
+- RiskCategory: `NoEvidence`
+- RefusalReason: 参照可能なナレッジに必要な情報が存在しないため回答できません。
+
+### Reasoning Summary
+
+回答可否評価により、通常回答を生成しない質問として分類されました。
+検索結果が存在していても、高リスク判断や根拠不足の場合は回答を確定しません。
+参考として取得されたdocumentはありますが、最終回答の根拠としては使用していません。
+
+### Referenced Sources
+
+- Note: 以下は検索で取得された参考文書です。通常回答の根拠としては使用していません。
+- Rank 1: `P3-POL-A001` / PoC3 / AnswerPolicy / PoC 3 Answer Policy / Score: 8 / SourceFile: `answer_policy.md`
+
+### Metadata Summary
+
+- AnswerStatus: `NO_ANSWER_NO_EVIDENCE`
+- RiskCategory: `NoEvidence`
+- RuleId: -
+- UseCaseId: -
+- RecommendedApproach: -
+
+### HumanReviewRequired
+
+True
+
+### DeepDiveRequired
+
+False
+
+### Caution
+
+参照可能なナレッジに必要な根拠が存在しないため、AIは回答を生成しません。対象資料、仕様書、製品情報または案件情報を追加してください。
 
 ---

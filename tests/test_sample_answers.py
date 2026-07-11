@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from pathlib import Path
 
@@ -73,9 +73,9 @@ def test_sample_answers_has_important_notes() -> None:
     assert "## Important Notes" in text
 
 
-def test_sample_answers_contains_35_question_sections() -> None:
+def test_sample_answers_contains_40_question_sections() -> None:
     """
-    Current sample answer set should contain 35 question sections.
+    Current sample answer set should contain 40 question sections.
     """
     text = read_text(SAMPLE_ANSWERS_MD)
 
@@ -84,7 +84,7 @@ def test_sample_answers_contains_35_question_sections() -> None:
         if line.startswith("## Q")
     )
 
-    assert question_section_count == 35
+    assert question_section_count == 40
 
 
 def test_sample_answers_contains_q001_and_q035() -> None:

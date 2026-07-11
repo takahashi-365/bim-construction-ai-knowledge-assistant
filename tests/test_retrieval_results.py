@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import csv
 from pathlib import Path
@@ -144,9 +144,9 @@ def test_no_result_rows_are_zero() -> None:
     assert len(no_result_rows) == 0
 
 
-def test_expected_question_count_is_35() -> None:
+def test_expected_question_count_is_40() -> None:
     """
-    Current sample question set should contain 35 questions.
+    Current sample question set should contain 40 questions.
     """
     rows = read_csv_rows(RETRIEVAL_RESULTS_CSV)
 
@@ -155,7 +155,7 @@ def test_expected_question_count_is_35() -> None:
         for row in rows
     }
 
-    assert len(question_ids) == 35
+    assert len(question_ids) == 40
 
 
 def test_rank_values_are_present_for_valid_rows() -> None:
